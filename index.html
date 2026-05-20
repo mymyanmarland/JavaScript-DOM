@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript DOM Masterclass (မြန်မာလို)</title>
+    
+    <!-- Reveal.js Core CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css">
+    <!-- Reveal.js Theme -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/night.css" id="theme">
+    <!-- Highlight.js theme for code syntax -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/highlight/monokai.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts for Myanmar (Padauk & Pyidaungsu alternative) -->
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Styles for Modern Look & Readability */
+        :root {
+            --js-yellow: #f7df1e;
+            --js-dark: #323330;
+            --text-light: #e0e0e0;
+            --accent-blue: #61dafb;
+        }
+
+        .reveal {
+            font-family: 'Padauk', 'Pyidaungsu', Arial, sans-serif;
+            font-size: 38px; /* Slightly larger text for readability */
+        }
+
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+            font-family: 'Padauk', 'Pyidaungsu', Arial, sans-serif;
+            text-transform: none; /* Keep Myanmar text original casing */
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--js-yellow);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .reveal h1 { font-size: 2.2em; }
+        .reveal h2 { font-size: 1.6em; }
+        .reveal h3 { font-size: 1.3em; color: var(--accent-blue); }
+
+        .reveal p, .reveal li {
+            line-height: 1.6;
+            color: var(--text-light);
+        }
+
+        .reveal .slides section {
+            padding: 20px;
+        }
+
+        /* Highlight Text */
+        .hl { color: var(--js-yellow); font-weight: bold; }
+        .hl-blue { color: var(--accent-blue); font-weight: bold; }
+        
+        /* Code blocks enhancement */
+        .reveal pre {
+            width: 100%;
+            margin: 20px auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.7);
+            border-radius: 8px;
+        }
+        .reveal code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.1em;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        /* Custom UI Elements */
+        .box {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 5px solid var(--js-yellow);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            text-align: left;
+        }
+
+        .icon-large { font-size: 3em; margin-bottom: 20px; }
+        
+        /* Grid Layout */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        
+        /* Specific Slide Backgrounds */
+        .bg-gradient { background: linear-gradient(135deg, #1f1c2c 0%, #928dab 100%); }
+    </style>
+</head>
+<body>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1: Cover -->
+            <section data-transition="zoom">
+                <i class="fa-brands fa-square-js icon-large" style="color: var(--js-yellow);"></i>
+                <h1>JavaScript DOM</h1>
+                <h3>Masterclass (မြန်မာလို)</h3>
+                <p>HTML ကို JavaScript ဖြင့် အသက်သွင်းခြင်း</p>
+                <small>Comprehensive Guide - 50 Slides</small>
+            </section>
+
+            <!-- Slide 2: Introduction -->
+            <section data-transition="slide">
+                <h2>မိတ်ဆက် (Introduction)</h2>
+                <p class="fragment fade-up">JavaScript ကိုလေ့လာတဲ့အခါ အရေးအကြီးဆုံး အခန်းကတော့ <span class="hl">DOM</span> ဖြစ်ပါတယ်။</p>
+                <p class="fragment fade-up">Web Page တွေကို Dynamic ဖြစ်အောင်လုပ်ဖို့၊ User တွေနဲ့ အပြန်အလှန် (Interactive) လုပ်ဆောင်ဖို့ DOM က မရှိမဖြစ်လိုအပ်ပါတယ်။</p>
+            </section>
+
+            <!-- Slide 3: What is DOM? -->
+            <section>
+                <h2>DOM ဆိုတာဘာလဲ?</h2>
+                <div class="box fragment fade-in">
+                    <p><span class="hl">DOM</span> ဆိုတာ <strong>Document Object Model</strong> ရဲ့ အတိုကောက်ပါ။</p>
+                </div>
+                <p class="fragment fade-up">Web browser ဟာ HTML file ကို ဖတ်ပြီးတဲ့အခါ၊ အဲဒီ HTML ကို JavaScript ကနေ လှမ်းသုံးလို့ရအောင် Object တွေအဖြစ် ပြောင်းလဲပေးလိုက်တဲ့ ပုံစံကို DOM လို့ခေါ်ပါတယ်။</p>
+            </section>
+
+            <!-- Slide 4: Why do we need DOM? -->
+            <section data-transition="convex">
+                <h2>ဘာကြောင့် DOM ကို လိုအပ်တာလဲ?</h2>
+                <ul>
+                    <li class="fragment">HTML elements တွေကို အသစ်ထည့်ရန် / ဖျက်ရန်</li>
+                    <li class="fragment">CSS style တွေကို အရှင် (Dynamic) ပြောင်းလဲရန်</li>
+                    <li class="fragment">Button နှိပ်တာ၊ စာရိုက်တာစတဲ့ User Actions (Events) တွေကို တုံ့ပြန်ရန်</li>
+                    <li class="fragment">Web Page ကို Refresh လုပ်စရာမလိုဘဲ Data တွေပြောင်းလဲရန်</li>
+                </ul>
+            </section>
+
+            <!-- Slide 5: The Tree Structure -->
+            <section>
+                <h2>DOM Tree Structure <i class="fa-solid fa-network-wired"></i></h2>
+                <p>DOM ဟာ သစ်ပင်တစ်ပင်လို အထက်အောက် အဆင့်ဆင့် (Hierarchical structure) ဖွဲ့စည်းထားပါတယ်။</p>
+                <pre><code class="html" data-trim>
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;My Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello&lt;/h1&gt;
+    &lt;p&gt;DOM is awesome&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+                </code></pre>
+            </section>
+
+            <!-- Slide 6: Node ဆိုတာဘာလဲ -->
+            <section data-transition="fade">
+                <h2>Node ဆိုတာဘာလဲ?</h2>
+                <p>DOM Tree ထဲမှာရှိတဲ့ အစိတ်အပိုင်း တစ်ခုချင်းစီကို <span class="hl-blue">Node</span> လို့ခေါ်ပါတယ်။</p>
+                <p class="fragment">HTML tag တိုင်းက Node တစ်ခုဖြစ်သလို၊ Tag တွေထဲမှာရှိတဲ့ စာသား(Text) တွေကလည်း Node တွေပါပဲ။</p>
+            </section>
+
+            <!-- Slide 7: Node Types -->
+            <section>
+                <h2>Node အမျိုးအစားများ (Node Types)</h2>
+                <ul>
+                    <li class="fragment"><span class="hl">Element Node:</span> HTML tags (ဥပမာ- &lt;div&gt;, &lt;p&gt;)</li>
+                    <li class="fragment"><span class="hl">Text Node:</span> Tags တွေကြားက စာသားများ</li>
+                    <li class="fragment"><span class="hl">Attribute Node:</span> Attributes များ (ဥပမာ- class, id)</li>
+                    <li class="fragment"><span class="hl">Comment Node:</span> HTML Comments များ</li>
+                </ul>
+            </section>
+
+            <!-- Slide 8: Element Node -->
+            <section data-background-gradient="linear-gradient(to bottom, #111, #333)">
+                <h2>၁. Element Node</h2>
+                <p>ကျွန်တော်တို့ JavaScript မှာ အများဆုံး အလုပ်လုပ်ရမှာက Element Node တွေနဲ့ဖြစ်ပါတယ်။</p>
+                <div class="box">
+                    <code>&lt;h1 id="title"&gt;Hello DOM&lt;/h1&gt;</code>
+                </div>
+                <p>ဒီနေရာမှာ <code>&lt;h1&gt;</code> ဟာ Element Node ဖြစ်ပါတယ်။</p>
+            </section>
+
+            <!-- Slide 9: Text Node -->
+            <section>
+                <h2>၂. Text Node</h2>
+                <p>Element တွေထဲမှာ ရေးထားတဲ့ စာသားတွေကို Text Node လို့သတ်မှတ်ပါတယ်။</p>
+                <div class="box">
+                    <code>&lt;p&gt;I am a text node.&lt;/p&gt;</code>
+                </div>
+                <p>အပေါ်က "I am a text node." ဆိုတဲ့စာသားလေးဟာ Text Node ဖြစ်ပါတယ်။</p>
+            </section>
+
+            <!-- Slide 10: Document Node -->
+            <section data-transition="slide">
+                <h2>၃. Document Node</h2>
+                <p>Document Node ဆိုတာ Web Page တစ်ခုလုံးကို ကိုယ်စားပြုတဲ့ အကြီးဆုံး မိဘ Node ကြီးဖြစ်ပါတယ်။</p>
+                <p class="fragment"><i class="fa-solid fa-file-code"></i> <code>document</code> object ကိုသုံးပြီး ကျန်တဲ့ Node တွေအားလုံးကို လှမ်းခေါ်လို့ရပါတယ်။</p>
+            </section>
+
+            <!-- Slide 11: Document Object -->
+            <section>
+                <h2>The <code>document</code> Object</h2>
+                <p>JavaScript ကနေ DOM ကို ဝင်ရောက်ချင်ရင် အမြဲတမ်း <code>document</code> ကနေ စရပါတယ်။</p>
+                <pre><code class="javascript" data-trim data-line-numbers>
+// Title ကို ပြောင်းမယ်
+document.title = "New Webpage Title";
+
+// Body background ပြောင်းမယ်
+document.body.style.backgroundColor = "black";
+                </code></pre>
+            </section>
+
+            <!-- Slide 12: Window vs Document -->
+            <section>
+                <h2>Window vs Document</h2>
+                <div class="grid-2">
+                    <div class="box">
+                        <h4 class="hl">Window Object</h4>
+                        <p>Browser window ကြီးတစ်ခုလုံးကို ကိုယ်စားပြုတယ်။ (Tabs, URL, Alert box အားလုံးပါဝင်တယ်)</p>
+                    </div>
+                    <div class="box fragment">
+                        <h4 class="hl-blue">Document Object</h4>
+                        <p>Window ထဲမှာ ပြသနေတဲ့ HTML Page (DOM) ကိုပဲ ကိုယ်စားပြုတယ်။ (Window ရဲ့ သားသမီးဖြစ်တယ်)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 13: Accessing DOM Introduction -->
+            <section data-background-color="#2a3b4c">
+                <h2>အပိုင်း (၁): Elements များကို ရှာဖွေခြင်း</h2>
+                <h3>(Selecting DOM Elements)</h3>
+                <p>HTML ထဲက Tags တွေကို JavaScript နဲ့ ပြင်ဆင်ဖို့ ပထမဆုံး အဲဒီ Tags တွေကို <span class="hl">ရှာဖွေဖမ်းယူ (Select)</span> ရပါမယ်။</p>
+            </section>
+
+            <!-- Slide 14: getElementById -->
+            <section>
+                <h2><code>getElementById()</code></h2>
+                <p>HTML ရဲ့ <code>id</code> attribute ကိုသုံးပြီး Element တစ်ခုတည်းကို အတိအကျ ဆွဲယူတာပါ။ (အမြန်ဆုံးနည်းလမ်းဖြစ်ပါတယ်)</p>
+                <pre><code class="html" data-trim>
+<h1 id="heading">Hello World</h1>
+                </code></pre>
+            </section>
+
+            <!-- Slide 15: getElementById Example -->
+            <section>
+                <h2><code>getElementById()</code> ဥပမာ</h2>
+                <pre><code class="javascript" data-trim data-line-numbers>
+// ID ကို သုံးပြီး Element ကို ယူမယ်
+const myTitle = document.getElementById("heading");
+
+// ယူလာတဲ့ Element ရဲ့ စာသားကို ပြင်မယ်
+myTitle.innerHTML = "Mingalabar";
+                </code></pre>
+                <p class="fragment">ID ဟာ Page တစ်ခုမှာ တစ်ခုပဲ ရှိရမယ့်အတွက် သူက Element <span class="hl">တစ်ခုတည်းကိုပဲ</span> ပြန်ပေးပါတယ်။</p>
+            </section>
+
+            <!-- Slide 16: getElementsByClassName -->
+            <section data-transition="convex">
+                <h2><code>getElementsByClassName()</code></h2>
+                <p>Class name တူတဲ့ Elements တွေ <span class="hl-blue">အကုန်လုံးကို</span> စုပြီး ယူလာပေးတဲ့ Method ဖြစ်ပါတယ်။</p>
+                <p class="fragment">Result အနေနဲ့ Array နဲ့ဆင်တူတဲ့ <code>HTMLCollection</code> ကို ပြန်ပေးပါတယ်။</p>
+            </section>
+
+            <!-- Slide 17: getElementsByClassName Example -->
+            <section>
+                <h2><code>getElementsByClassName()</code> ဥပမာ</h2>
+                <pre><code class="html" data-trim>
+<p class="text">Paragraph 1</p>
+<p class="text">Paragraph 2</p>
+                </code></pre>
+                <pre class="fragment"><code class="javascript" data-trim>
+const paras = document.getElementsByClassName("text");
+
+// ပထမဆုံး Paragraph ရဲ့ စာကိုပြင်မယ်
+paras[0].style.color = "red";
+                </code></pre>
+            </section>
+
+            <!-- Slide 18: getElementsByTagName -->
+            <section>
+                <h2><code>getElementsByTagName()</code></h2>
+                <p>HTML Tag နာမည် (ဥပမာ- div, p, li) တွေကို တိုက်ရိုက်သုံးပြီး ရှာဖွေတာပါ။</p>
+                <pre><code class="javascript" data-trim>
+// <li> tag တွေ အကုန်လုံးကို ယူမယ်
+const listItems = document.getElementsByTagName("li");
+
+console.log(listItems.length); // အရေအတွက်ကို ပြမယ်
+                </code></pre>
+            </section>
+
+            <!-- Slide 19: querySelector -->
+            <section data-transition="fade">
+                <h2><code>querySelector()</code> <i class="fa-solid fa-star hl"></i></h2>
+                <p>အသုံးအများဆုံးနဲ့ အစွမ်းအထက်ဆုံး Method ပါ။ CSS Selector တွေ (., #) အတိုင်း ရေးပြီး ရှာလို့ရပါတယ်။</p>
+                <div class="box">
+                    <p>သူက ကိုက်ညီတဲ့ Element တွေထဲက <span class="hl">ပထမဆုံး တစ်ခုကိုပဲ</span> ပြန်ပေးပါတယ်။</p>
+                </div>
+            </section>
+
+            <!-- Slide 20: querySelector Example -->
+            <section>
+                <h2><code>querySelector()</code> ဥပမာ</h2>
+                <pre><code class="javascript" data-trim data-line-numbers>
+// ID နဲ့ရှာခြင်း
+const title = document.querySelector("#title");
+
+// Class နဲ့ရှာခြင်း (ပထမဆုံးတစ်ခုပဲရမယ်)
+const firstBtn = document.querySelector(".btn");
+
+// Tag နဲ့ရှာခြင်း
+const firstPara = document.querySelector("p");
+                </code></pre>
+            </section>
+
+            <!-- Slide 21: querySelectorAll -->
+            <section>
+                <h2><code>querySelectorAll()</code></h2>
+                <p><code>querySelector</code> နဲ့တူပါတယ်။ ကွာခြားချက်ကတော့ ကိုက်ညီတဲ့ Element <span class="hl">အားလုံးကို</span> <code>NodeList</code> အနေနဲ့ ပြန်ပေးပါတယ်။</p>
+            </section>
+
+            <!-- Slide 22: querySelectorAll Example -->
+            <section>
+                <h2><code>querySelectorAll()</code> ဥပမာ</h2>
+                <pre><code class="javascript" data-trim data-line-numbers>
+// class="box" ရှိသမျှ အကုန်ယူမယ်
+const boxes = document.querySelectorAll(".box");
+
+// NodeList ဖြစ်လို့ forEach နဲ့ ပတ်လို့ရပါတယ်
+boxes.forEach(box => {
+    box.style.backgroundColor = "green";
+});
+                </code></pre>
+            </section>
+
+            <!-- Slide 23: Selectors Summary -->
+            <section>
+                <h2>Selectors အနှစ်ချုပ်</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Return Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>getElementById</code></td><td>Single Element</td></tr>
+                        <tr><td><code>getElementsByClassName</code></td><td>HTMLCollection</td></tr>
+                        <tr><td><code>getElementsByTagName</code></td><td>HTMLCollection</td></tr>
+                        <tr><td><code>querySelector</code></td><td>Single Element</td></tr>
+                        <tr><td><code>querySelectorAll</code></td><td>NodeList</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Slide 24: Traversing Introduction -->
+            <section data-background-color="#4a2c40">
+                <h2>အပိုင်း (၂): DOM Traversing</h2>
+                <h3>(ဆက်စပ် Elements များဆီ သွားလာခြင်း)</h3>
+                <p>Element တစ်ခုကို ရပြီဆိုတာနဲ့ သူ့ရဲ့ မိဘ(Parent)၊ သားသမီး(Child)၊ ညီအစ်ကို(Sibling) တွေဆီကို အလွယ်တကူ ကူးသွားလို့ရပါတယ်။</p>
+            </section>
+
+            <!-- Slide 25: Parent Node -->
+            <section>
+                <h2>Parent Node (မိဘ Element)</h2>
+                <p>လက်ရှိ Element ရဲ့ အပေါ်က မိဘကို သွားချင်ရင် <code>parentElement</code> ကို သုံးပါတယ်။</p>
+                <pre><code class="javascript" data-trim>
+const child = document.querySelector(".child");
+
+// မိဘကို ရှာမယ်
+const parent = child.parentElement;
+parent.style.border = "1px solid red";
+                </code></pre>
+            </section>
+
+            <!-- Slide 26: Child Nodes -->
+            <section data-transition="slide">
+                <h2>Child Nodes (သားသမီး Elements)</h2>
+                <p>Element တစ်ခုရဲ့ အောက်က သားသမီးတွေကို ယူချင်ရင် <code>children</code> ကို သုံးပါတယ်။</p>
+                <pre><code class="javascript" data-trim>
+const list = document.querySelector("ul");
+
+// <li> အားလုံးကို ယူမယ်
+const items = list.children; 
+
+console.log(items[0]); // ပထမဆုံး <li>
+                </code></pre>
+            </section>
+
+            <!-- Slide 27: First & Last Child -->
+            <section>
+                <h2>First & Last Element Child</h2>
+                <p>သားသမီးတွေထဲက ပထမဆုံး နဲ့ နောက်ဆုံးကို တိုက်ရိုက်ယူတဲ့ နည်းလမ်းပါ။</p>
+                <pre><code class="javascript" data-trim>
+const list = document.querySelector("ul");
+
+const firstItem = list.firstElementChild;
+const lastItem = list.lastElementChild;
+                </code></pre>
+            </section>
+
+            <!-- Slide 28: Siblings -->
+            <section>
+                <h2>Siblings (ညီအစ်ကို မောင်နှမများ)</h2>
+                <p>အဆင့်တူ Element တွေကြားမှာ အရှေ့၊ အနောက် ကူးသွားချင်ရင် သုံးပါတယ်။</p>
+                <ul>
+                    <li><code>nextElementSibling</code> : မိမိရဲ့ အောက်က Element</li>
+                    <li><code>previousElementSibling</code> : မိမိရဲ့ အပေါ်က Element</li>
+                </ul>
+            </section>
+
+            <!-- Slide 29: Siblings Example -->
+            <section>
+                <h2>Siblings ဥပမာ</h2>
+                <pre><code class="javascript" data-trim>
+const item2 = document.querySelector(".item-2");
+
+// အပေါ်က ကောင်ကို ယူမယ်
+const item1 = item2.previousElementSibling;
+
+// အောက်က ကောင်ကို ယူမယ်
+const item3 = item2.nextElementSibling;
+                </code></pre>
+            </section>
+
+            <!-- Slide 30: Modifying Introduction -->
+            <section data-background-color="#1b4d3e">
+                <h2>အပိုင်း (၃): Elements များကို ပြင်ဆင်ခြင်း</h2>
+                <h3>(Modifying Elements)</h3>
+                <p>Elements တွေကို ဖမ်းပြီးပြီဆိုရင် သူတို့ရဲ့ စာသားတွေ၊ Styles တွေ၊ Attributes တွေကို ပြောင်းလဲလို့ရပါပြီ။</p>
+            </section>
+
+            <!-- Slide 31: innerHTML -->
+            <section>
+                <h2><code>innerHTML</code></h2>
+                <p>Element တစ်ခုရဲ့ အတွင်းက HTML code တွေကို အကုန်လုံး ဖတ်ဖို့ (သို့) ပြင်ဖို့ သုံးပါတယ်။</p>
+                <pre><code class="javascript" data-trim>
+const container = document.querySelector("#container");
+
+// HTML Tag တွေပါ အလုပ်လုပ်ပါတယ်
+container.innerHTML = "<h2>New Title Added</h2>";
+                </code></pre>
+            </section>
+
+            <!-- Slide 32: textContent vs innerText -->
+            <section data-transition="convex">
+                <h2><code>textContent</code> vs <code>innerText</code></h2>
+                <p>HTML tags တွေမပါဘဲ စာသား(Text) တွေကိုပဲ ပြင်ချင်တဲ့အခါ သုံးပါတယ်။</p>
+                <ul>
+                    <li><code>textContent</code>: ဖျောက်ထား(Hidden) တဲ့ စာတွေပါ ယူပေးပါတယ်။</li>
+                    <li><code>innerText</code>: မျက်နှာပြင်မှာ မြင်ရတဲ့စာတွေကိုပဲ ယူပေးပါတယ်။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 33: Changing Attributes -->
+            <section>
+                <h2>Attributes များကို ပြင်ဆင်ခြင်း</h2>
+                <p><code>setAttribute()</code> ကို သုံးပြီး src, href, alt စတဲ့ Attributes တွေကို ပြောင်းလို့ရပါတယ်။</p>
+                <pre><code class="javascript" data-trim>
+const image = document.querySelector("img");
+
+// src attribute ကို ပြောင်းမယ်
+image.setAttribute("src", "new-image.jpg");
+
+// href ပြောင်းမယ်
+const link = document.querySelector("a");
+link.setAttribute("href", "https://google.com");
+                </code></pre>
+            </section>
+
+            <!-- Slide 34: Getting Attributes -->
+            <section>
+                <h2>Attributes များကို ဖတ်ခြင်း & ဖျက်ခြင်း</h2>
+                <p><code>getAttribute()</code> နဲ့ <code>removeAttribute()</code></p>
+                <pre><code class="javascript" data-trim>
+const input = document.querySelector("input");
+
+// type ကို ဖတ်ကြည့်မယ်
+let type = input.getAttribute("type"); // "text"
+
+// disabled ဆိုတဲ့ attribute ကို ဖျက်မယ်
+input.removeAttribute("disabled");
+                </code></pre>
+            </section>
+
+            <!-- Slide 35: Modifying Styles -->
+            <section>
+                <h2>Inline Styles များ ပြင်ဆင်ခြင်း</h2>
+                <p>Element ရဲ့ <code>style</code> property ကိုသုံးပြီး CSS တွေကို တိုက်ရိုက် ပြင်လို့ရပါတယ်။</p>
+                <pre><code class="javascript" data-trim>
+const box = document.querySelector(".box");
+
+box.style.backgroundColor = "blue";
+box.style.fontSize = "20px";
+box.style.marginTop = "10px"; // CamelCase သုံးရပါတယ်
+                </code></pre>
+                <small class="hl">မှတ်ချက်: CSS မှာ "-" ပါတဲ့ အမည်တွေကို CamelCase နဲ့ရေးရပါတယ်။</small>
+            </section>
+
+            <!-- Slide 36: classList -->
+            <section>
+                <h2>Class များ စီမံခြင်း (<code>classList</code>) <i class="fa-brands fa-css3-alt"></i></h2>
+                <p>Inline style တွေထက် CSS Class တွေကို အတိုး/အလျော့ လုပ်တာက ပိုကောင်းတဲ့ Best Practice ဖြစ်ပါတယ်။</p>
+                <p><code>element.classList</code> ကို အသုံးပြုရပါတယ်။</p>
+            </section>
+
+            <!-- Slide 37: classList methods -->
+            <section data-transition="zoom">
+                <h2><code>add()</code> နှင့် <code>remove()</code></h2>
+                <pre><code class="javascript" data-trim>
+const popup = document.querySelector(".popup");
+
+// class အသစ်ထည့်မယ် (ပြမယ်)
+popup.classList.add("active");
+
+// class ပြန်ဖျက်မယ် (ဖျောက်မယ်)
+popup.classList.remove("active");
+                </code></pre>
+            </section>
+
+            <!-- Slide 38: classList toggle -->
+            <section>
+                <h2><code>classList.toggle()</code></h2>
+                <p>မရှိရင် ထည့်ပေးပြီး၊ ရှိနေရင် ပြန်ဖျက်ပေးတဲ့ အလွန်အသုံးဝင်တဲ့ Method ဖြစ်ပါတယ်။ Button အဖွင့်/အပိတ်(Dark Mode) တွေမှာ သုံးပါတယ်။</p>
+                <pre><code class="javascript" data-trim>
+const btn = document.querySelector(".menu-btn");
+
+btn.addEventListener("click", () => {
+    // Menu အဖွင့်/အပိတ် လုပ်မယ်
+    document.body.classList.toggle("dark-mode");
+});
+                </code></pre>
+            </section>
+
+            <!-- Slide 39: Creating Elements Intro -->
+            <section data-background-color="#5a3d2b">
+                <h2>အပိုင်း (၄): Elements များ ဖန်တီးခြင်း</h2>
+                <h3>(Creating & Appending Elements)</h3>
+                <p>HTML ထဲမှာ မရှိသေးတဲ့ Elements တွေကို JavaScript ကနေ အသစ်ဖန်တီးပြီး ထည့်သွင်းနည်း။</p>
+            </section>
+
+            <!-- Slide 40: createElement -->
+            <section>
+                <h2><code>createElement()</code></h2>
+                <p>HTML tag အသစ်တစ်ခုကို Memory ပေါ်မှာ ဖန်တီးပါတယ်။ (Browser မှာ မပေါ်သေးပါ)</p>
+                <pre><code class="javascript" data-trim>
+// <div> အသစ်တစ်ခု ဖန်တီးမယ်
+const newDiv = document.createElement("div");
+
+// Class ထည့်မယ်
+newDiv.classList.add("card");
+
+// စာသားထည့်မယ်
+newDiv.innerText = "I am a new card";
+                </code></pre>
+            </section>
+
+            <!-- Slide 41: appendChild -->
+            <section data-transition="slide">
+                <h2><code>appendChild()</code></h2>
+                <p>ဖန်တီးထားတဲ့ Element အသစ်ကို Web Page ပေါ်က ရှိပြီးသား မိဘ Element ရဲ့ <span class="hl">နောက်ဆုံးအပိတ်</span> အနေနဲ့ ထည့်ပေးပါတယ်။</p>
+                <pre><code class="javascript" data-trim>
+const container = document.querySelector(".container");
+
+// စောစောက ဖန်တီးထားတဲ့ newDiv ကို ထည့်မယ်
+container.appendChild(newDiv);
+// အခုမှ Page ပေါ်မှာ မြင်ရမှာပါ
+                </code></pre>
+            </section>
+
+            <!-- Slide 42: insertBefore -->
+            <section>
+                <h2><code>insertBefore()</code></h2>
+                <p>Element တစ်ခုကို မိမိလိုချင်တဲ့ အခြား Element ရဲ့ <span class="hl">အရှေ့မှာ</span> သွားထည့်ချင်ရင် သုံးပါတယ်။</p>
+                <pre><code class="javascript" data-trim>
+// Syntax: parent.insertBefore(အသစ်, ဘယ်သူ့ရှေ့မှာလဲ)
+const list = document.querySelector("ul");
+const firstLi = list.firstElementChild;
+const newLi = document.createElement("li");
+newLi.innerText = "New First Item";
+
+list.insertBefore(newLi, firstLi);
+                </code></pre>
+            </section>
+
+            <!-- Slide 43: append vs appendChild -->
+            <section>
+                <h2><code>append()</code> vs <code>appendChild()</code></h2>
+                <ul>
+                    <li class="fragment"><code>appendChild</code>: Node (Element) တွေကိုပဲ လက်ခံပါတယ်။ တစ်ခါထည့်ရင် တစ်ခုပဲရပါတယ်။</li>
+                    <li class="fragment"><code>append</code>: Node သာမက Text (စာသား) တွေကိုပါ တိုက်ရိုက်ထည့်လို့ရပါတယ်။ အများကြီး တစ်ခါတည်း ထည့်လို့ရပါတယ်။ (Modern Web မှာ ပိုသုံးလာကြပါတယ်)</li>
+                </ul>
+            </section>
+
+            <!-- Slide 44: Removing Elements -->
+            <section>
+                <h2>Elements များကို ဖျက်ခြင်း</h2>
+                <p><code>remove()</code> ကိုသုံးပြီး Element တွေကို အလွယ်တကူ ဖျက်ပစ်လို့ရပါတယ်။</p>
+                <pre><code class="javascript" data-trim>
+const adBanner = document.querySelector(".ads");
+
+// Element ကို ဖျက်ပစ်မယ်
+adBanner.remove();
+                </code></pre>
+            </section>
+
+            <!-- Slide 45: Events Intro -->
+            <section data-background-color="#3d2b5a">
+                <h2>အပိုင်း (၅): DOM Events</h2>
+                <h3>(User Actions များ)</h3>
+                <p>Web Page တွေ အသက်ဝင်ဖို့ဆိုတာ User ရဲ့ လုပ်ဆောင်ချက် (Click နှိပ်တာ၊ စာရိုက်တာ) တွေကို တုံ့ပြန်နိုင်ဖို့ လိုပါတယ်။ အဲဒါကို <span class="hl">Events</span> လို့ခေါ်ပါတယ်။</p>
+            </section>
+
+            <!-- Slide 46: addEventListener -->
+            <section data-transition="zoom">
+                <h2><code>addEventListener()</code></h2>
+                <p>Element တစ်ခုမှာ Event တစ်ခုဖြစ်လာတိုင်း အလုပ်လုပ်မယ့် Function ကို ချိတ်ဆက်ပေးတာပါ။</p>
+                <pre><code class="javascript" data-trim>
+const btn = document.querySelector("button");
+
+btn.addEventListener("click", function() {
+    alert("Button ကို နှိပ်လိုက်ပါပြီ!");
+});
+                </code></pre>
+            </section>
+
+            <!-- Slide 47: Event Object -->
+            <section>
+                <h2>Event Object (<code>e</code> သို့ <code>event</code>)</h2>
+                <p>Event ဖြစ်ပေါ်တဲ့အခါ Browser က အချက်အလက်တွေ(Event Object) ကို Function ဆီကို အလိုအလျောက် ပေးပို့ပါတယ်။</p>
+                <pre><code class="javascript" data-trim>
+const input = document.querySelector("input");
+
+input.addEventListener("keydown", function(e) {
+    // ဘာ key နှိပ်လိုက်လဲ ကြည့်မယ်
+    console.log("You pressed: " + e.key);
+});
+                </code></pre>
+            </section>
+
+            <!-- Slide 48: e.target -->
+            <section>
+                <h2><code>e.target</code></h2>
+                <p>Event Object ရဲ့ အရေးအကြီးဆုံး Property ပါ။ ဘယ် Element မှာ Event ဖြစ်သွားတာလဲ (ဥပမာ ဘယ်ခလုတ်ကို နှိပ်လိုက်တာလဲ) ဆိုတာကို ပြန်ပေးပါတယ်။</p>
+                <pre><code class="javascript" data-trim>
+document.addEventListener("click", function(e) {
+    console.log(e.target); // နှိပ်လိုက်တဲ့ Element
+});
+                </code></pre>
+            </section>
+
+            <!-- Slide 49: Best Practices -->
+            <section>
+                <h2>DOM အသုံးပြုခြင်း အကြံပြုချက်များ (Best Practices)</h2>
+                <ul>
+                    <li class="fragment">DOM ကို မကြာခဏ ဖမ်းယူခြင်း (Selecting) ကို လျှော့ချပါ။ Variable ထဲမှာ သိမ်းထားပါ။</li>
+                    <li class="fragment">Inline styles တွေထက် CSS classes တွေကို အသုံးပြုပါ။</li>
+                    <li class="fragment">Element အများကြီး ထည့်စရာရှိရင် <code>DocumentFragment</code> ကိုသုံးပါ။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 50: Conclusion -->
+            <section data-transition="slide" data-background-gradient="linear-gradient(to bottom, #111, #444)">
+                <h2>နိဂုံး (Conclusion) <i class="fa-solid fa-flag-checkered"></i></h2>
+                <p>DOM ဟာ JavaScript ရဲ့ အရေးအပါဆုံး အစိတ်အပိုင်းတစ်ခုပါ။</p>
+                <p><strong>Selector တွေ၊ Traversing နည်းလမ်းတွေ၊ Event Listeners တွေ</strong> ကို ကျွမ်းကျင်စွာ အသုံးပြုနိုင်ရင် မည်သည့် Interactive Web Application မျိုးကိုမဆို ဖန်တီးနိုင်ပြီဖြစ်ပါတယ်။</p>
+                <div class="box fragment fade-up">
+                    <h3 class="hl" style="text-align: center;">ကျေးဇူးတင်ပါတယ်! (Thank You!)</h3>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Reveal.js JS & Plugins -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/highlight/highlight.js"></script>
+    
+    <script>
+        // Reveal.js Initialization & Configuration
+        Reveal.initialize({
+            // Control display size
+            width: 1100,
+            height: 750,
+            margin: 0.1,
+            minScale: 0.2,
+            maxScale: 2.0,
+
+            // Presentation settings
+            controls: true,
+            progress: true,
+            center: true,
+            hash: true,
+            
+            // Animation settings
+            transition: 'slide', // none/fade/slide/convex/concave/zoom
+            backgroundTransition: 'fade',
+
+            // Plugins
+            plugins: [ RevealHighlight ]
+        });
+        
+        // Custom Keyboard Navigation (Arrow Keys) handling is natively supported by Reveal.js
+    </script>
+</body>
+</html>
